@@ -1,29 +1,20 @@
-"use client";
-
-import { motion, type HTMLMotionProps } from "framer-motion";
-
 type SectionProps = {
   title: string;
   subtitle?: string;
+  eyebrow?: string;
+  id?: string;
   children: React.ReactNode;
 };
 
-export function Section({ title, subtitle, children }: SectionProps) {
-  const MotionDiv = motion.div as React.FC<HTMLMotionProps<"div">>;
+export function Section({ title, subtitle, eyebrow, id, children }: SectionProps) {
   return (
-    <section className="section">
-      <div className="mb-8">
+    <section className="section" id={id}>
+      <div className="mb-10 max-w-3xl">
+        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <h2 className="h2">{title}</h2>
-        {subtitle && <p className="p-dim mt-1">{subtitle}</p>}
+        {subtitle && <p className="p-dim mt-3 text-base leading-relaxed sm:text-lg">{subtitle}</p>}
       </div>
-      <MotionDiv
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-      >
-        {children}
-      </MotionDiv>
+      <div className="reveal">{children}</div>
     </section>
   );
 }

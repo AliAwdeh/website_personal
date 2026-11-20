@@ -7,29 +7,51 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          bg: "#07070A",
-          card: "#0E0E12",
-          fg: "#EDEDED",
-          dim: "#B8B8B8",
-          accent: "#9b5cff",
-          accent2: "#00E5FF"
+          bg: "#08090B",
+          card: "#0F1114",
+          raised: "#15181C",
+          fg: "#ECEEF1",
+          dim: "#9BA3AE",
+          mute: "#6B7380",
+          accent: "#C5F547",
+          accent2: "#8B9CFF",
+          warn: "#FFB454",
+          ink: "#0B0D07"
         }
       },
       boxShadow: {
-        soft: "0 10px 40px rgba(0,0,0,0.35)",
-        glow: "0 0 80px rgba(155,92,255,0.25)"
+        soft: "0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 50px -20px rgba(0,0,0,0.7)",
+        glow: "0 0 0 1px rgba(197,245,71,0.25), 0 12px 40px -12px rgba(197,245,71,0.35)"
       },
       borderRadius: {
-        xl: "1rem",
-        "2xl": "1.25rem",
-        "3xl": "1.75rem"
+        xl: "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.25rem"
       },
-      backgroundImage: {
-        'radial-fade': "radial-gradient(800px 400px at 20% -10%, rgba(155,92,255,0.25), transparent 60%), radial-gradient(800px 400px at 80% 10%, rgba(0,229,255,0.2), transparent 60%)"
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"]
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" }
+        },
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.25" }
+        },
+        flow: {
+          from: { strokeDashoffset: "24" },
+          to: { strokeDashoffset: "0" }
+        }
+      },
+      animation: {
+        marquee: "marquee 40s linear infinite",
+        blink: "blink 1.8s ease-in-out infinite",
+        flow: "flow 1.2s linear infinite"
       }
-    },
-    fontFamily: {
-      sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "Noto Sans", "sans-serif"]
     }
   },
   plugins: []

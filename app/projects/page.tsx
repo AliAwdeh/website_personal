@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
 import { Card } from "@/components/Card";
 import { Badge } from "@/components/Badge";
 
@@ -8,10 +9,21 @@ export const metadata: Metadata = {
   description:
     "AI chatbot, WhatsApp automation, machine learning, LLM evaluation, backend integration, local LLM infrastructure, and process-improvement projects by Ali Awdeh in Beirut, Lebanon.",
   keywords: [
+    "AI chatbot",
+    "AI chatbot projects",
     "AI chatbot projects Lebanon",
+    "custom AI chatbot projects",
+    "WhatsApp chatbot projects",
+    "WhatsApp chatbot for business",
     "machine learning projects Beirut",
+    "machine learning projects Lebanon",
+    "LLM chatbot projects",
+    "generative AI projects",
+    "AI automation projects",
     "WhatsApp automation Lebanon",
+    "chatbot automation projects",
     "LLM evaluation projects",
+    "MLOps projects",
     "backend AI projects",
     "Ali Awdeh projects",
     "Lebanon AI portfolio"
@@ -30,7 +42,7 @@ const caseStudies = [
   {
     title: "AI Recruitment Assistant & Workflow Automation",
     summary:
-      "Designed AI-assisted WhatsApp workflow logic for applicant guidance, document collection, date handling, application-type routing, and process follow-up.",
+      "Designed AI-assisted WhatsApp chatbot workflow logic for applicant guidance, document collection, date handling, application-type routing, and process follow-up.",
     highlights: [
       "Built step-aware assistant behavior and tool-use policies.",
       "Created evaluator logic for missed tools, wrong tools, and policy violations.",
@@ -43,6 +55,8 @@ const caseStudies = [
       "Snowflake SQL",
       "Backend APIs",
       "WhatsApp Automation",
+      "WhatsApp Chatbot",
+      "AI Chatbot",
       "Evaluator Logic",
       "Process Automation",
     ],
@@ -59,6 +73,7 @@ const caseStudies = [
     ],
     stack: [
       "LLM Evaluation",
+      "LLM Chatbot",
       "Evaluator Logic",
       "JSON Schemas",
       "Workflow QA",
@@ -69,7 +84,7 @@ const caseStudies = [
   {
     title: "Agent Forge - Local LLM Fine-Tuning Platform",
     summary:
-      "A local platform for creating domain-specific AI assistants using dataset upload, field mapping, LoRA fine-tuning, adapter testing, and evaluation.",
+      "A local machine learning and LLM platform for creating domain-specific AI assistants using dataset upload, field mapping, LoRA fine-tuning, adapter testing, and evaluation.",
     highlights: [
       "Built FastAPI backend for dataset handling, training orchestration, adapter management, and evaluation.",
       "Supported JSONL/CSV dataset parsing and mapping into chat-style formats.",
@@ -83,6 +98,8 @@ const caseStudies = [
       "Gemma",
       "Dataset Pipelines",
       "Local LLMs",
+      "Machine Learning",
+      "MLOps",
       "Evaluation",
     ],
   },
@@ -202,38 +219,54 @@ const projects = [
 export default function ProjectsPage() {
   return (
     <>
-      <Section title="Projects" subtitle="Selected work in AI automation, LLM evaluation, backend systems, infrastructure, and operational software.">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {caseStudies.map((project) => (
-            <Card key={project.title} className="flex flex-col">
-              <h2 className="text-xl font-semibold">{project.title}</h2>
-              <p className="p-dim mt-3 leading-relaxed">{project.summary}</p>
-              <ul className="p-dim mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+      <PageHero
+        eyebrow="Projects"
+        title="AI automation, LLM evaluation, and backend systems"
+        lead="Selected work across production AI assistants, evaluation, local AI infrastructure, and operational software."
+      />
+
+      <Section eyebrow="Case studies" title="Production and platform work">
+        <div className="grid gap-4">
+          {caseStudies.map((project, i) => (
+            <article key={project.title} className="card card-hover grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
+              <div>
+                <p className="font-mono text-xs text-brand-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
+                <p className="p-dim mt-3 leading-relaxed">{project.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.stack.map((s) => (
+                    <Badge key={s}>{s}</Badge>
+                  ))}
+                </div>
+              </div>
+              <ul className="space-y-3 border-t border-white/[0.08] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-brand-dim">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent" />
+                    {highlight}
+                  </li>
                 ))}
               </ul>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <Badge key={s}>{s}</Badge>
-                ))}
-              </div>
-            </Card>
+            </article>
           ))}
         </div>
       </Section>
 
-      <Section title="Engineering Portfolio" subtitle="Additional projects reframed around backend, AI infrastructure, product thinking, and practical operations.">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Section
+        eyebrow="Portfolio"
+        title="Engineering portfolio"
+        subtitle="Personal and earlier projects across backend, AI infrastructure, home-lab operations, and product prototypes."
+      >
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <Card key={p.title}>
+            <Card key={p.title} className="flex flex-col">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-medium">{p.title}</h3>
-                <span className="text-xs text-brand-dim">{p.year}</span>
+                <h3 className="text-lg font-semibold">{p.title}</h3>
+                <span className="mt-1 shrink-0 font-mono text-xs text-brand-mute">{p.year}</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-brand-dim">{p.summary}</p>
-              <p className="mt-3 text-sm leading-relaxed">{p.impact}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <p className="mt-3 text-sm leading-relaxed">{p.summary}</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-dim">{p.impact}</p>
+              <div className="mt-5 flex flex-wrap gap-1.5">
                 {p.stack.map((s) => (
                   <Badge key={s}>{s}</Badge>
                 ))}

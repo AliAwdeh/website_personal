@@ -88,6 +88,6 @@ export function isAdminRequest(request: NextRequest) {
   return verifyAdminSessionToken(request.cookies.get(ADMIN_COOKIE_NAME)?.value);
 }
 
-export function isAdminPageSession() {
-  return verifyAdminSessionToken(cookies().get(ADMIN_COOKIE_NAME)?.value);
+export async function isAdminPageSession() {
+  return verifyAdminSessionToken((await cookies()).get(ADMIN_COOKIE_NAME)?.value);
 }

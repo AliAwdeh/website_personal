@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
 import { Timeline } from "@/components/Timeline";
-import { Card } from "@/components/Card";
 import { Badge } from "@/components/Badge";
 
 export const metadata: Metadata = {
@@ -51,79 +51,91 @@ const bestFitRoles = [
 export default function ExperiencePage() {
   return (
     <div>
-      <Section title="Experience" subtitle="Roles across AI systems, backend engineering, automation, product logic, and operations improvement.">
-        <div className="grid gap-6">
-          <Card>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="text-sm font-medium text-brand-accent2">2025-Present</p>
-                <h2 className="mt-1 text-2xl font-semibold">
-                  Software Engineer - AI Automation & Process Improvement
-                </h2>
-                <p className="p-dim mt-1">maids.cc / maids.at</p>
-              </div>
-              <div className="flex flex-wrap gap-2 sm:justify-end">
-                <Badge>LLM Systems</Badge>
-                <Badge>n8n</Badge>
-                <Badge>Snowflake SQL</Badge>
-                <Badge>Backend APIs</Badge>
-              </div>
+      <PageHero
+        eyebrow="Experience"
+        title="AI systems, backend engineering, and automation"
+        lead="Roles across AI assistants, backend systems, workflow automation, product logic, and operations improvement."
+      />
+
+      <Section eyebrow="Now" title="Current role">
+        <div className="card p-6 sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-xs text-brand-accent">
+                <span className="status-dot" /> 2025 to present
+              </p>
+              <h3 className="mt-3 text-2xl font-semibold">
+                Software Engineer, AI Automation &amp; Process Improvement
+              </h3>
+              <p className="p-dim mt-1">maids.cc / maids.at</p>
             </div>
+            <div className="flex flex-wrap gap-1.5 sm:max-w-[240px] sm:justify-end">
+              <Badge>LLM systems</Badge>
+              <Badge>n8n</Badge>
+              <Badge>Snowflake SQL</Badge>
+              <Badge>Backend APIs</Badge>
+            </div>
+          </div>
 
-            <p className="p-dim mt-5 max-w-4xl leading-relaxed">
-              Working at the intersection of product, operations, and engineering to improve manual business processes using AI systems, workflow automation, evaluator logic, backend integrations, and reporting systems.
-            </p>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-dim">
+            Working at the intersection of product, operations, and engineering to improve manual business processes using AI systems, workflow automation, evaluator logic, backend integrations, and reporting systems.
+          </p>
 
-            <ul className="p-dim mt-5 list-disc space-y-2 pl-5 leading-relaxed">
-              {currentRoleHighlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Card>
-
-          <Card>
-            <Timeline
-              items={[
-                {
-                  year: "2024-2025",
-                  title: "Software Engineer Freelance - Senal Forex",
-                  subtitle:
-                    "AI-driven trading automation, backend services, and operational tooling for market-analysis workflows.",
-                },
-                {
-                  year: "2024",
-                  title: "Backend Developer Intern - Esri Lebanon",
-                  subtitle:
-                    "Training Management System backend; reporting workflows; REST APIs; data handling for 10k+ records.",
-                },
-                {
-                  year: "2023",
-                  title: "Automation & Scripting Intern - Esri Lebanon",
-                  subtitle:
-                    "Python and JavaScript automation for internal workflows, reporting support, and team productivity.",
-                },
-                {
-                  year: "2021-2022",
-                  title: "COO & Lead Developer - Senal Crypto",
-                  subtitle:
-                    "Product operations, security processes, tokenomics features, dashboards, and community-facing technical systems.",
-                },
-              ]}
-            />
-          </Card>
+          <ul className="mt-6 grid gap-x-8 gap-y-3 border-t border-white/[0.08] pt-6 md:grid-cols-2">
+            {currentRoleHighlights.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-brand-dim">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
-      <Section title="Best Fit Roles" subtitle="Professional targets aligned with AI, backend systems, automation, and process improvement.">
+      <Section eyebrow="Before" title="Earlier roles">
         <div className="card p-6 sm:p-8">
-          <p className="max-w-3xl leading-relaxed text-brand-dim">
-            I am especially interested in roles where AI, automation, backend systems, and product thinking are used to improve real operational workflows.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {bestFitRoles.map((role) => (
-              <Badge key={role}>{role}</Badge>
-            ))}
-          </div>
+          <Timeline
+            items={[
+              {
+                year: "2024-2025",
+                title: "Software Engineer Freelance, Senal Forex",
+                subtitle:
+                  "AI-driven trading automation, backend services, and operational tooling for market-analysis workflows.",
+              },
+              {
+                year: "2024",
+                title: "Backend Developer Intern, Esri Lebanon",
+                subtitle:
+                  "Training Management System backend; reporting workflows; REST APIs; data handling for 10k+ records.",
+              },
+              {
+                year: "2023",
+                title: "Automation & Scripting Intern, Esri Lebanon",
+                subtitle:
+                  "Python and JavaScript automation for internal workflows, reporting support, and team productivity.",
+              },
+              {
+                year: "2021-2022",
+                title: "COO & Lead Developer, Senal Crypto",
+                subtitle:
+                  "Product operations, security processes, tokenomics features, dashboards, and community-facing technical systems.",
+              },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Next"
+        title="Best-fit roles"
+        subtitle="Roles where AI, automation, backend systems, and product thinking improve real operational workflows."
+      >
+        <div className="flex flex-wrap gap-2">
+          {bestFitRoles.map((role) => (
+            <span key={role} className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm">
+              {role}
+            </span>
+          ))}
         </div>
       </Section>
     </div>

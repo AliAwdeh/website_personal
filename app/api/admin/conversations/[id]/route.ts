@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Params = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export async function GET(request: NextRequest, { params }: Params) {
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const result = getConversation(params.id);
+  const result = getConversation((await params).id);
   if (!result) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
@@ -32,7 +32,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const ok = patchConversation(params.id, {
+  const ok = patchConversation((await params).id, {
     reviewed: typeof body.reviewed === "boolean" ? body.reviewed : undefined,
     archived: typeof body.archived === "boolean" ? body.archived : undefined,
   });
@@ -49,7 +49,7 @@ export async function DELETE(request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const ok = deleteConversation(params.id);
+  const ok = deleteConversation((await params).id);
   if (!ok) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

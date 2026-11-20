@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDownRight, MessageCircle, Send, X } from "lucide-react";
+import { whatsappChatbotUrl } from "@/lib/whatsapp";
 
 const DISMISSED_KEY = "ali_chatbot_nudge_dismissed";
-const WHATSAPP_CHATBOT_URL = "https://wa.me/96171056438";
+const WHATSAPP_CHATBOT_URL = whatsappChatbotUrl;
 const OPEN_WEBSITE_CHAT_EVENT = "ali-open-website-chat";
 
 export function ChatbotNudge() {
@@ -31,7 +32,7 @@ export function ChatbotNudge() {
 
   return (
     <div className="fixed bottom-24 right-4 z-[70] w-[calc(100vw-2rem)] max-w-sm sm:bottom-28 sm:right-6">
-      <div className="relative rounded-3xl border border-brand-accent/50 bg-brand-card/95 p-4 shadow-glow backdrop-blur">
+      <div className="relative rounded-2xl border border-brand-accent/40 bg-brand-card/95 p-4 shadow-soft backdrop-blur">
         <button
           type="button"
           aria-label="Dismiss chatbot prompt"
@@ -42,7 +43,7 @@ export function ChatbotNudge() {
         </button>
 
         <div className="flex gap-3 pr-8">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brand-accent bg-brand-accent/15">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-accent/40 bg-brand-accent/10 text-brand-accent">
             <MessageCircle className="h-5 w-5" />
           </div>
           <div>
@@ -76,10 +77,10 @@ export function ChatbotNudge() {
 
         <div className="mt-3 flex items-center justify-end gap-2 text-xs text-brand-dim">
           <span>Website chat is below</span>
-          <ArrowDownRight className="h-5 w-5 text-brand-accent2" aria-hidden="true" />
+          <ArrowDownRight className="h-5 w-5 text-brand-accent" aria-hidden="true" />
         </div>
 
-        <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 border-b border-r border-brand-accent/50 bg-brand-card/95" />
+        <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 border-b border-r border-brand-accent/40 bg-brand-card" />
       </div>
     </div>
   );

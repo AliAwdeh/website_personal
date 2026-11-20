@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
 import { Card } from "@/components/Card";
 import { awards, memberships, patents } from "@/data/recognition";
 
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 function Gallery({ images, alt }: { images?: string[]; alt: string }) {
   if (!images?.length) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3">
+    <div className="mt-4 flex flex-wrap items-center gap-3">
       {images.slice(0, 3).map((src) => (
         <a key={src} href={src} target="_blank" rel="noopener noreferrer">
           <img
@@ -37,7 +38,7 @@ function Gallery({ images, alt }: { images?: string[]; alt: string }) {
             alt={alt}
             width={220}
             height={140}
-            className="rounded-lg border border-white/10 object-cover"
+            className="h-[140px] w-[220px] rounded-lg border border-white/10 object-cover transition hover:border-brand-accent/50"
             loading="lazy"
           />
         </a>
@@ -49,34 +50,31 @@ function Gallery({ images, alt }: { images?: string[]; alt: string }) {
 export default function AwardsPage() {
   return (
     <>
-      <section className="container pt-14 pb-4">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold">Awards, Memberships & Patents</h1>
-          <p className="p-dim mt-4 leading-relaxed">
-            My invention background shaped how I approach software and AI systems: prototype quickly, validate practically, communicate clearly, and design around real-world constraints.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Recognition"
+        title="Awards, memberships, and patents"
+        lead="My invention background shaped how I approach software and AI systems: prototype quickly, validate practically, communicate clearly, and design around real-world constraints."
+      />
 
       {/* Awards */}
       <Section
-        title="Awards"
+        eyebrow="01 / Awards"
+        title="International awards"
         subtitle="International recognition that supports practical R&D, technical communication, and execution."
       >
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-4 md:grid-cols-2">
           {awards.map((a) => (
             <Card key={a.title}>
               <div className="space-y-2">
-                <h3 className="font-semibold">
-                  {a.title} ({a.year})
-                </h3>
+                <p className="font-mono text-xs text-brand-accent">{a.year}</p>
+                <h3 className="text-lg font-semibold">{a.title}</h3>
                 <p className="text-sm text-brand-dim">
-                  {a.org} — {a.location}
+                  {a.org} · {a.location}
                 </p>
-                <p className="mt-2 text-sm">{a.blurb}</p>
+                <p className="mt-2 text-sm leading-relaxed">{a.blurb}</p>
                 {a.professionalImpact && (
-                  <p className="mt-2 text-sm">
-                    <span className="font-medium">Professional impact: </span>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-dim">
+                    <span className="font-medium text-brand-fg">Professional impact: </span>
                     {a.professionalImpact}
                   </p>
                 )}
@@ -88,19 +86,18 @@ export default function AwardsPage() {
       </Section>
 
       {/* Memberships */}
-      <Section title="Memberships" subtitle="Professional affiliations and verification.">
-        <div className="grid md:grid-cols-2 gap-6">
+      <Section eyebrow="02 / Memberships" title="Memberships" subtitle="Professional affiliations and verification.">
+        <div className="grid gap-4 md:grid-cols-2">
           {memberships.map((m) => (
             <Card key={m.title}>
               <div className="space-y-2">
-                <h3 className="font-semibold">
-                  {m.title} ({m.year})
-                </h3>
+                <p className="font-mono text-xs text-brand-accent">{m.year}</p>
+                <h3 className="text-lg font-semibold">{m.title}</h3>
                 <p className="text-sm text-brand-dim">{m.org}</p>
-                <p className="mt-2 text-sm">{m.blurb}</p>
+                <p className="mt-2 text-sm leading-relaxed">{m.blurb}</p>
                 {m.professionalImpact && (
-                  <p className="mt-2 text-sm">
-                    <span className="font-medium">Professional impact: </span>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-dim">
+                    <span className="font-medium text-brand-fg">Professional impact: </span>
                     {m.professionalImpact}
                   </p>
                 )}
@@ -110,7 +107,7 @@ export default function AwardsPage() {
                     href={(m as any).verifyUrl as string}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-2 text-sm underline underline-offset-4 decoration-brand-accent hover:opacity-90"
+                    className="link mt-2 inline-block text-sm"
                   >
                     Verify on IFIA
                   </a>
@@ -122,18 +119,17 @@ export default function AwardsPage() {
       </Section>
 
       {/* Patents */}
-      <Section title="Patents" subtitle="Inventions and IP connected to prototyping, control systems, and practical constraints.">
-        <div className="grid md:grid-cols-2 gap-6">
+      <Section eyebrow="03 / Patents" title="Patents" subtitle="Inventions and IP connected to prototyping, control systems, and practical constraints.">
+        <div className="grid gap-4 md:grid-cols-2">
           {patents.map((p) => (
             <Card key={p.title}>
               <div className="space-y-2">
-                <h3 className="font-semibold">
-                  {p.title} ({p.year})
-                </h3>
-                <p className="mt-2 text-sm">{p.blurb}</p>
+                <p className="font-mono text-xs text-brand-accent">{p.year}</p>
+                <h3 className="text-lg font-semibold">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{p.blurb}</p>
                 {p.professionalImpact && (
-                  <p className="mt-2 text-sm">
-                    <span className="font-medium">Professional impact: </span>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-dim">
+                    <span className="font-medium text-brand-fg">Professional impact: </span>
                     {p.professionalImpact}
                   </p>
                 )}
@@ -143,7 +139,7 @@ export default function AwardsPage() {
                     href={p.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-accent mt-2"
+                    className="btn mt-3"
                   >
                     View Patent PDF
                   </a>

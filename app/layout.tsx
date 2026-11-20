@@ -1,9 +1,14 @@
 import "./../styles/globals.css";
 import type { Metadata } from "next";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
 import { VisitorTracker } from "@/components/VisitorTracker";
+
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -14,19 +19,51 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aliawdeh.com"),
   keywords: [
     "Ali Awdeh",
+    "AI chatbot",
+    "AI chatbots",
+    "chatbot AI",
+    "custom AI chatbot",
+    "AI chatbot for business",
+    "AI chatbot developer",
     "AI engineer Lebanon",
     "AI engineer Beirut",
     "AI chatbot developer Lebanon",
     "AI chatbot developer Beirut",
     "machine learning Lebanon",
     "machine learning Beirut",
+    "machine learning engineer Lebanon",
+    "machine learning engineer Beirut",
+    "machine learning developer",
+    "custom WhatsApp chatbot",
     "LLM assistants",
+    "LLM chatbot",
+    "LLM assistant developer",
     "WhatsApp chatbot",
+    "WhatsApp chatbot for business",
+    "WhatsApp chatbot developer",
     "backend software engineer Lebanon",
+    "backend AI engineer",
+    "AI automation Lebanon",
+    "AI automation Beirut",
     "workflow automation Lebanon",
+    "AI workflow automation",
+    "chatbot automation",
+    "conversational AI",
+    "AI assistant",
+    "AI agent",
+    "customer service chatbot",
+    "generative AI",
+    "natural language processing",
+    "NLP",
+    "deep learning",
+    "data science",
+    "MLOps",
     "n8n automation",
     "Lebanese inventor",
     "Beirut inventor",
+    "Lebanese AI engineer",
+    "AI consultant Lebanon",
+    "chatbot developer Lebanon",
     "AI automation engineer",
     "LLM evaluation",
     "machine learning engineer",
@@ -65,8 +102,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: ["https://www.linkedin.com/in/AliAwdeh","https://github.com/aliawdeh"],
     knowsAbout: [
       "AI Chatbots",
+      "Custom AI Chatbots",
       "Machine Learning",
       "WhatsApp Chatbots",
+      "Conversational AI",
+      "AI Agents",
+      "AI Assistants",
+      "Generative AI",
+      "Natural Language Processing",
+      "Deep Learning",
+      "Data Science",
+      "MLOps",
       "Artificial Intelligence in Lebanon",
       "AI Engineering in Beirut",
       "AI Software Engineering",
@@ -100,7 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>

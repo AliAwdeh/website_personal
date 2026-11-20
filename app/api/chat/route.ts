@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { streamOpenRouterText } from "@/lib/openrouter-stream";
 import type { NextRequest } from "next/server";
 import {
   buildConversationMeta,
@@ -27,8 +28,9 @@ type ChatRequestBody = {
   referrer?: unknown;
 };
 
-const OLLAMA_BASE_URL = (process.env.OLLAMA_BASE_URL ?? "http://192.168.0.133:11434").replace(/\/+$/, "");
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? "mistral:7b-instruct";
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL ?? "openai/gpt-6-luna";
+const UNAVAILABLE_MESSAGE = "The AI assistant is temporarily unavailable. Please try again shortly.";
 const MAX_MESSAGES = 10;
 const MAX_CONTENT_LENGTH = 2000;
 const MAX_SESSION_ID_LENGTH = 120;
@@ -112,6 +114,10 @@ export async function POST(request: NextRequest) {
     return friendlyError("Invalid chat request.", 400);
   }
 
+  if (!body || typeof body !== "object") {
+    return friendlyError("Invalid chat request.", 400);
+  }
+
   const messages = cleanMessages(body.messages);
 
   if (!messages.length) {
@@ -160,162 +166,100 @@ export async function POST(request: NextRequest) {
     return friendlyError("The AI assistant is not configured yet.", 500);
   }
 
-  let ollamaResponse: Response;
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) {
+    console.error("AI assistant credential is missing.");
+    return friendlyError(UNAVAILABLE_MESSAGE);
+  }
+
+  const upstreamAbort = new AbortController();
+  let upstreamResponse: Response;
+
+  function unavailableResponse() {
+    try {
+      saveMessage(conversationMeta.id, "assistant", UNAVAILABLE_MESSAGE);
+    } catch {
+      console.error("Failed to save assistant error message.");
+    }
+    const response = friendlyError(UNAVAILABLE_MESSAGE);
+    response.headers.set("X-Conversation-Id", conversationMeta.id);
+    return response;
+  }
 
   try {
-    ollamaResponse = await fetch(`${OLLAMA_BASE_URL}/api/chat`, {
+    upstreamResponse = await fetch(OPENROUTER_URL, {
       method: "POST",
       headers: {
+        "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "HTTP-Referer": "https://aliawdeh.com",
+        "X-Title": "Ali Awdeh Portfolio Assistant",
       },
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.any([
+        AbortSignal.timeout(60000),
+        request.signal,
+        upstreamAbort.signal,
+      ]),
       body: JSON.stringify({
-        model: OLLAMA_MODEL,
+        model: OPENROUTER_MODEL,
         stream: true,
+        max_tokens: 2048,
+        reasoning: { effort: "low", exclude: true },
         messages: [
           { role: "system", content: systemPrompt },
           ...contextMessages,
         ],
-        options: {
-          temperature: 0.2,
-          top_k: 40,
-          top_p: 0.9,
-          num_ctx: 8000,
-          repeat_penalty: 1.1,
-        },
       }),
     });
-  } catch (error) {
-    console.error("Ollama request failed.", error);
-    try {
-      saveMessage(conversationMeta.id, "assistant", "The local AI server is currently unavailable.");
-    } catch (saveError) {
-      console.error("Failed to save assistant error message.", saveError);
-    }
-
-    const response = friendlyError("The local AI server is currently unavailable.");
-    response.headers.set("X-Conversation-Id", conversationMeta.id);
-    return response;
+  } catch {
+    // Never log credentials, request headers, or raw provider errors.
+    console.error("AI provider request failed.");
+    return unavailableResponse();
   }
 
-  if (!ollamaResponse.ok) {
-    const errorText = await ollamaResponse.text().catch(() => "");
-    console.error("Ollama returned an error.", {
-      status: ollamaResponse.status,
-      body: errorText,
+  if (!upstreamResponse.ok || !upstreamResponse.body) {
+    console.error("AI provider returned an unsuccessful response.", {
+      status: upstreamResponse.status,
     });
-
-    if (
-      ollamaResponse.status === 404 ||
-      errorText.toLowerCase().includes("model") ||
-      errorText.includes(OLLAMA_MODEL)
-    ) {
-      const message = `The model ${OLLAMA_MODEL} is not available on the Ollama server.`;
-      try {
-        saveMessage(conversationMeta.id, "assistant", message);
-      } catch (saveError) {
-        console.error("Failed to save assistant model error message.", saveError);
-      }
-
-      const response = friendlyError(message, 404);
-      response.headers.set("X-Conversation-Id", conversationMeta.id);
-      return response;
-    }
-
-    try {
-      saveMessage(conversationMeta.id, "assistant", "The local AI server is currently unavailable.");
-    } catch (saveError) {
-      console.error("Failed to save assistant server error message.", saveError);
-    }
-    const response = friendlyError("The local AI server is currently unavailable.");
-    response.headers.set("X-Conversation-Id", conversationMeta.id);
-    return response;
-  }
-
-  if (!ollamaResponse.body) {
-    console.error("Ollama response did not include a stream body.");
-    const response = friendlyError("The local AI server is currently unavailable.");
-    response.headers.set("X-Conversation-Id", conversationMeta.id);
-    return response;
+    await upstreamResponse.body?.cancel().catch(() => {});
+    return unavailableResponse();
   }
 
   const encoder = new TextEncoder();
-  const decoder = new TextDecoder();
-
+  let cancelled = false;
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const reader = ollamaResponse.body!.getReader();
-      let buffer = "";
       let assistantContent = "";
-
-      const processLine = (line: string) => {
-        const trimmed = line.trim();
-        if (!trimmed) return;
-
-        try {
-          const chunk = JSON.parse(trimmed) as {
-            done?: boolean;
-            error?: string;
-            message?: { content?: string };
-          };
-
-          if (chunk.error) {
-            console.error("Ollama stream chunk error.", chunk.error);
-            if (chunk.error.includes(OLLAMA_MODEL) || chunk.error.toLowerCase().includes("model")) {
-              controller.enqueue(
-                encoder.encode(`The model ${OLLAMA_MODEL} is not available on the Ollama server.`),
-              );
-            } else {
-              controller.enqueue(encoder.encode("The local AI server is currently unavailable."));
-            }
-            return;
-          }
-
-          if (chunk.message?.content) {
-            assistantContent += chunk.message.content;
-            controller.enqueue(encoder.encode(chunk.message.content));
-          }
-        } catch (error) {
-          console.error("Failed to parse Ollama stream chunk.", error);
-        }
-      };
-
       try {
-        while (true) {
-          const { done, value } = await reader.read();
-
-          if (done) {
-            buffer += decoder.decode();
-            if (buffer) processLine(buffer);
-            if (assistantContent.trim()) {
-              try {
-                saveMessage(conversationMeta.id, "assistant", assistantContent);
-              } catch (error) {
-                console.error("Failed to save assistant message.", error);
-              }
-            }
-            controller.close();
-            break;
-          }
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
-          lines.forEach(processLine);
+        for await (const text of streamOpenRouterText(upstreamResponse.body!)) {
+          if (cancelled) break;
+          assistantContent += text;
+          controller.enqueue(encoder.encode(text));
         }
-      } catch (error) {
-        console.error("Failed while streaming Ollama response.", error);
-        const message = "The local AI server is currently unavailable.";
-        try {
-          saveMessage(conversationMeta.id, "assistant", message);
-        } catch (saveError) {
-          console.error("Failed to save assistant stream error message.", saveError);
+        if (!assistantContent.trim() && !cancelled) {
+          throw new Error("AI provider returned no visible reply");
         }
-        controller.enqueue(encoder.encode(message));
-        controller.close();
+      } catch {
+        if (!cancelled) {
+          console.error("AI response stream failed.");
+          const message = (assistantContent ? "\n\n" : "") + UNAVAILABLE_MESSAGE;
+          assistantContent += message;
+          controller.enqueue(encoder.encode(message));
+        }
       } finally {
-        reader.releaseLock();
+        if (assistantContent.trim()) {
+          try {
+            saveMessage(conversationMeta.id, "assistant", assistantContent);
+          } catch {
+            console.error("Failed to save assistant message.");
+          }
+        }
+        if (!cancelled) controller.close();
       }
+    },
+    cancel() {
+      cancelled = true;
+      upstreamAbort.abort();
     },
   });
 
@@ -324,6 +268,7 @@ export async function POST(request: NextRequest) {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Conversation-Id": conversationMeta.id,
+      "X-Accel-Buffering": "no",
     },
   });
 }

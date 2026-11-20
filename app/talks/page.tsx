@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
 import { Card } from "@/components/Card";
 import YouTubeLite from "@/components/YoutubeLite";
 
@@ -105,24 +106,21 @@ export default function TalksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }} />
 
-      <section className="container pt-14 pb-4">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold">Talks & Presentations</h1>
-          <p className="p-dim mt-4 leading-relaxed">
-            I have presented technical and innovation projects to public audiences, juries, media, and international invention committees. These experiences shaped how I explain complex systems clearly to both technical and non-technical stakeholders.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Talks"
+        title="Talks, interviews, and presentations"
+        lead="I have presented technical and innovation projects to public audiences, juries, media, and international invention committees. These experiences shaped how I explain complex systems clearly to both technical and non-technical stakeholders."
+      />
 
-      <Section title="Featured Talk" subtitle="Public speaking, media, invention events, and technical discussions.">
+      <Section eyebrow="Watch" title="Featured talk" subtitle="Public speaking, media, invention events, and technical discussions.">
         <div className="grid gap-8">
           {/* Featured video */}
           <div className="grid lg:grid-cols-2 gap-6 items-start">
             <YouTubeLite id={v.id} title={v.title} start={v.start} />
             <Card>
-              <h3 className="font-medium">{v.title}</h3>
-              <p className="mt-2 text-sm text-brand-accent2">{v.category}</p>
-              <p className="text-brand-dim mt-2">Key points:</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-brand-accent">{v.category}</p>
+              <h3 className="mt-2 text-xl font-semibold">{v.title}</h3>
+              <p className="text-brand-dim mt-4">Key points:</p>
               <ul className="list-disc list-inside text-brand-dim mt-2 space-y-1">
                 <li>Building confidence under pressure.</li>
                 <li>Structuring messages for young audiences.</li>
@@ -140,8 +138,8 @@ export default function TalksPage() {
                   <div key={vid.id} className="grid gap-3">
                     <YouTubeLite id={vid.id} title={vid.title} start={vid.start} />
                     <div>
-                      <p className="text-sm text-brand-accent2">{vid.category}</p>
-                      <h4 className="font-medium">{vid.title}</h4>
+                      <p className="font-mono text-xs uppercase tracking-wider text-brand-accent">{vid.category}</p>
+                      <h3 className="mt-1 font-sans text-base font-medium tracking-normal">{vid.title}</h3>
                     </div>
                   </div>
                 ))}

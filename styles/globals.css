@@ -4,18 +4,111 @@
 
 :root { color-scheme: dark; }
 
-html, body {
+html {
   @apply bg-brand-bg text-brand-fg;
-  background-image: theme('backgroundImage.radial-fade');
-  background-attachment: fixed;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-.container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10; }
-.card { @apply bg-brand-card/90 border border-white/5 rounded-3xl shadow-soft backdrop-blur; }
-.btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-2 border border-white/10 bg-white/5 hover:bg-white/10 transition; }
-.btn-accent { @apply border-brand-accent bg-brand-accent/10 hover:bg-brand-accent/20 text-brand-fg shadow-glow; }
-.badge { @apply inline-flex items-center rounded-xl border border-white/10 bg-white/5 px-2.5 py-1 text-xs leading-relaxed; }
-.section { @apply container py-14; }
-.h2 { @apply text-2xl font-semibold; }
-.p-dim { @apply text-brand-dim; }
+body {
+  @apply font-sans antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Page backdrop: faint engineering grid that fades out, plus one soft signal glow. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(700px 380px at 85% -5%, rgba(197, 245, 71, 0.10), transparent 65%),
+    radial-gradient(600px 400px at 0% 10%, rgba(139, 156, 255, 0.10), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 85%);
+  mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 85%);
+}
+
+::selection { background: rgba(197, 245, 71, 0.3); }
+
+h1, h2, h3 { @apply font-display tracking-tight; text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid theme('colors.brand.accent');
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+
+  .card {
+    @apply relative rounded-2xl border border-white/[0.08] bg-brand-card/80 shadow-soft backdrop-blur-sm;
+    transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+  }
+  .card-hover:hover {
+    @apply border-brand-accent/40 bg-brand-raised/80;
+    transform: translateY(-2px);
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-brand-fg transition;
+  }
+  .btn:hover { @apply border-white/25 bg-white/[0.08]; }
+  .btn-accent {
+    @apply border-brand-accent bg-brand-accent text-brand-ink shadow-glow;
+  }
+  .btn-accent:hover { @apply border-brand-accent bg-brand-accent brightness-110; }
+
+  .badge {
+    @apply inline-flex items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[11px] leading-none text-brand-dim;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-brand-accent;
+  }
+
+  .section { @apply container py-14 sm:py-20; }
+  .h2 { @apply text-3xl font-semibold sm:text-4xl; }
+  .p-dim { @apply text-brand-dim; }
+
+  .link { @apply underline decoration-brand-accent/60 underline-offset-4 transition hover:decoration-brand-accent; }
+
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full bg-brand-accent animate-blink;
+    box-shadow: 0 0 10px theme('colors.brand.accent');
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+/* Scroll reveal. Content is visible by default; browsers with scroll-driven
+   animations fade it in as it enters the viewport. No JavaScript involved. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

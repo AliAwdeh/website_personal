@@ -3,6 +3,7 @@
 import { FormEvent, KeyboardEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { createBrowserId } from "@/lib/browser-id";
+import { whatsappChatbotUrl } from "@/lib/whatsapp";
 
 type ChatMessage = {
   id: string;
@@ -14,7 +15,7 @@ const MAX_INPUT_LENGTH = 2000;
 const MAX_HISTORY_MESSAGES = 10;
 const VISITOR_ID_KEY = "ali_chat_visitor_id";
 const CONVERSATION_ID_KEY = "ali_chat_conversation_id";
-const WHATSAPP_CHATBOT_URL = "https://wa.me/96171056438";
+const WHATSAPP_CHATBOT_URL = whatsappChatbotUrl;
 const OPEN_WEBSITE_CHAT_EVENT = "ali-open-website-chat";
 
 function createId() {
@@ -50,7 +51,7 @@ function renderLinkedText(text: string): ReactNode[] {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-brand-accent2 underline underline-offset-4 hover:opacity-90"
+        className="text-brand-accent underline underline-offset-4 hover:opacity-90"
       >
         {label}
       </a>,
@@ -72,7 +73,7 @@ export function ChatWidget() {
     {
       id: "welcome",
       role: "assistant",
-      content: "Hi, I can answer quick questions about Ali's AI, backend, automation, projects, and experience. For the active WhatsApp chatbot, try [Ali's WhatsApp chatbot](https://wa.me/96171056438).",
+      content: `Hi, I can answer quick questions about Ali's AI, backend, automation, projects, and experience. For the active WhatsApp chatbot, try [Ali's WhatsApp chatbot](${WHATSAPP_CHATBOT_URL}).`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -142,7 +143,7 @@ export function ChatWidget() {
 
       if (!response.ok || !response.body) {
         const errorText = await response.text().catch(() => "");
-        throw new Error(errorText || "The local AI server is currently unavailable.");
+        throw new Error(errorText || "The AI assistant is temporarily unavailable. Please try again shortly.");
       }
 
       const reader = response.body.getReader();
@@ -177,16 +178,14 @@ export function ChatWidget() {
       console.error("Chat request failed.", error);
       const message = error instanceof Error && error.message
         ? error.message
-        : "The local AI server is currently unavailable.";
+        : "The AI assistant is temporarily unavailable. Please try again shortly.";
 
       setMessages((current) =>
         current.map((item) =>
           item.id === assistantId
             ? {
                 ...item,
-                content: message.includes("mistral:7b-instruct")
-                  ? "The model mistral:7b-instruct is not available on the Ollama server."
-                  : "The local AI server is currently unavailable.",
+                content: message,
               }
             : item,
         ),
@@ -214,12 +213,14 @@ export function ChatWidget() {
       {isOpen && (
         <section
           aria-label="Ask Ali's AI chat"
-          className="mb-3 flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-brand-card/95 shadow-soft backdrop-blur"
+          className="mb-3 flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-brand-card/95 shadow-soft backdrop-blur"
         >
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div>
-              <h2 className="font-semibold">Ask Ali's AI</h2>
-              <p className="text-xs text-brand-dim">Portfolio assistant</p>
+              <h2 className="font-display font-semibold">Ask Ali's AI</h2>
+              <p className="flex items-center gap-2 font-mono text-[11px] text-brand-dim">
+                <span className="status-dot" /> Portfolio assistant
+              </p>
             </div>
             <button
               type="button"
@@ -240,7 +241,7 @@ export function ChatWidget() {
                 <div
                   className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                     message.role === "user"
-                      ? "bg-brand-accent/20 text-brand-fg"
+                      ? "bg-brand-accent text-brand-ink"
                       : "border border-white/10 bg-white/5 text-brand-dim"
                   }`}
                 >
@@ -256,7 +257,7 @@ export function ChatWidget() {
               href={WHATSAPP_CHATBOT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mb-3 flex min-h-10 items-center justify-center rounded-2xl border border-brand-accent bg-brand-accent/10 px-3 py-2 text-sm font-medium hover:bg-brand-accent/20"
+              className="mb-3 flex min-h-10 items-center justify-center rounded-xl border border-brand-accent/50 bg-brand-accent/10 px-3 py-2 text-sm font-medium text-brand-accent hover:bg-brand-accent/20"
             >
               Try the WhatsApp chatbot
             </a>
@@ -278,7 +279,7 @@ export function ChatWidget() {
                 type="submit"
                 aria-label="Send chat message"
                 disabled={!canSend}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand-accent bg-brand-accent/15 text-brand-fg transition hover:bg-brand-accent/25 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-accent bg-brand-accent text-brand-ink transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -296,7 +297,7 @@ export function ChatWidget() {
         aria-label={isOpen ? "Close AI chat" : "Open AI chat"}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className="ml-auto flex h-14 w-14 items-center justify-center rounded-3xl border border-brand-accent bg-brand-accent/15 text-brand-fg shadow-glow transition hover:bg-brand-accent/25"
+        className="ml-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-accent bg-brand-accent text-brand-ink shadow-glow transition hover:brightness-110"
       >
         {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
       </button>

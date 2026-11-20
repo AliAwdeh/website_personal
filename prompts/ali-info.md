@@ -316,7 +316,7 @@ Visitors interested in hiring, collaboration, consulting, backend systems, AI en
 
 Contact options:
 - WhatsApp chatbot: +961 71 056 438
-- WhatsApp chatbot link: https://wa.me/96171056438
+- WhatsApp chatbot link: https://wa.me/96171056438?text=Hello%2C%20I%20came%20from%20your%20website%20and%20want%20to%20try%20the%20AI%20chatbot.
 - Email: Ali.I.Awdeh@gmail.com
 - LinkedIn: https://linkedin.com/in/AliAwdeh
 - GitHub: https://github.com/aliawdeh
@@ -324,7 +324,7 @@ Contact options:
 
 Best fit: serious long-term opportunities where AI, automation, backend engineering, and product thinking can improve real business operations.
 
-For visitors who want to test a chatbot, ask follow-up questions on WhatsApp, or contact Ali through an active conversational channel, route them to the WhatsApp chatbot at +961 71 056 438 / https://wa.me/96171056438.
+For visitors who want to test a chatbot, ask follow-up questions on WhatsApp, or contact Ali through an active conversational channel, route them to the WhatsApp chatbot at +961 71 056 438 / https://wa.me/96171056438?text=Hello%2C%20I%20came%20from%20your%20website%20and%20want%20to%20try%20the%20AI%20chatbot.
 
 ## Guidance for Answering About Ali
 

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     default: "Ali Awdeh — AI Chatbots, Machine Learning & Backend Engineer in Beirut, Lebanon",
     template: "%s | Ali Awdeh"
   },
-  description: "Ali Awdeh is a Beirut, Lebanon based AI and Backend Software Engineer, inventor, and automation specialist focused on AI chatbots, machine learning systems, LLM assistants, workflow automation, backend integrations, and production-ready AI systems.",
+  description: "Ali Awdeh is a Beirut, Lebanon based AI Product and Systems Engineer, inventor, and automation specialist focused on AI chatbots, machine learning systems, LLM assistants, workflow automation, backend integrations, and production-ready AI systems.",
   metadataBase: new URL("https://aliawdeh.com"),
   keywords: [
     "Ali Awdeh",
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Person",
     name: "Ali I. Awdeh", url: "https://aliawdeh.com",
-    jobTitle: "AI and Backend Software Engineer",
+    jobTitle: "AI Product & Systems Engineer",
     homeLocation: {
       "@type": "Place",
       name: "Beirut, Lebanon"

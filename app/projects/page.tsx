@@ -40,6 +40,18 @@ export const metadata: Metadata = {
 
 const caseStudies = [
   {
+    title: "Ticket CX: AI Customer Experience Platform",
+    summary:
+      "Independently architected and delivered an AI-powered platform at Maids.cc that turns support chats and phone transcripts into customer journeys and business insights.",
+    highlights: [
+      "Designed a four-stage LLM pipeline: transcript analysis, cumulative ticketing, six journey checks, deterministic scoring, evidence validation, and independent model verification.",
+      "Reduced contradiction false flags from 60 of 107 to 1 of 107 on a validation set.",
+      "Cut daily inference cost by 47.5% ($61 to $32) with batch inference and caching, processing 1,000 tickets in 46 minutes.",
+      "Delivered a React review dashboard, a custom MCP server, automated stakeholder reports, alerts, and APIs.",
+    ],
+    stack: ["Python", "PostgreSQL", "Snowflake", "React", "Anthropic API", "LiteLLM", "MCP"],
+  },
+  {
     title: "AI Recruitment Assistant & Workflow Automation",
     summary:
       "Designed AI-assisted WhatsApp chatbot workflow logic for applicant guidance, document collection, date handling, application-type routing, and process follow-up.",
@@ -106,6 +118,24 @@ const caseStudies = [
 ];
 
 const projects = [
+  {
+    title: "NOVA: AI Productivity Assistant",
+    year: 2026,
+    summary:
+      "Signed macOS AI application integrating meeting intelligence, approval workflows, personalized communication, and team task delegation.",
+    impact:
+      "Turned knowledge-worker productivity needs into AI-enabled workflows with human approval steps.",
+    stack: ["macOS", "LLM agents", "Meeting intelligence", "Approval workflows"],
+  },
+  {
+    title: "AI Product Operations Suite",
+    year: 2026,
+    summary:
+      "Reusable AI plugins and skills for chatbot architecture analysis, production health checks, root-cause analysis, automated reporting, and policy improvement.",
+    impact:
+      "Standardized product support and diagnostic workflows so business analysts can run them independently.",
+    stack: ["Claude Code", "MCP", "Skills", "Root-cause analysis"],
+  },
   {
     title: "Vesti - Fashion Similarity Detection",
     year: 2024,

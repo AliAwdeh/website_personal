@@ -23,7 +23,7 @@ import { whatsappChatbotUrl, whatsappChatbotCleanUrl } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Ali Awdeh - AI Chatbots, Machine Learning & Backend Engineer in Beirut, Lebanon",
   description:
-    "Ali Awdeh is a Beirut, Lebanon based AI and Backend Software Engineer, inventor, and automation specialist building AI chatbots, machine learning systems, LLM assistants, WhatsApp chatbot workflows, backend integrations, and production-ready AI systems.",
+    "Ali Awdeh is a Beirut, Lebanon based AI Product and Systems Engineer, inventor, and automation specialist building AI chatbots, machine learning systems, LLM assistants, WhatsApp chatbot workflows, backend integrations, and production-ready AI systems.",
   keywords: [
     "AI chatbot",
     "AI chatbots",
@@ -120,6 +120,11 @@ const stack = [
 
 const featuredProjects = [
   {
+    title: "Ticket CX: AI Customer Experience Platform",
+    text: "A four-stage LLM pipeline that turns support chats and phone transcripts into customer journeys, scores, and alerts. Cut daily inference cost by 47.5%.",
+    skills: ["Python", "PostgreSQL", "Anthropic API", "MCP"],
+  },
+  {
     title: "AI Recruitment Assistant & Workflow Automation",
     text: "AI-assisted WhatsApp chatbot logic for applicant guidance, document collection, routing, date handling, and process follow-up.",
     skills: ["LLMs", "n8n", "Snowflake SQL", "Evaluator logic"],
@@ -128,11 +133,6 @@ const featuredProjects = [
     title: "LLM Evaluation & Guardrail System",
     text: "JSON-based evaluator rubrics and QA workflows for missed tools, wrong actions, invalid states, and policy violations.",
     skills: ["LLM evaluation", "Guardrails", "QA", "JSON schemas"],
-  },
-  {
-    title: "Agent Forge: Local LLM Fine-Tuning Platform",
-    text: "Local platform for dataset upload, field mapping, LoRA fine-tuning, adapter testing, and evaluation.",
-    skills: ["Python", "FastAPI", "MLX-LoRA", "Gemma"],
   },
 ];
 
@@ -150,7 +150,7 @@ const faqItems = [
   {
     question: "Are you a machine learning engineer in Lebanon?",
     answer:
-      "I am an AI and Backend Software Engineer based in Beirut, Lebanon, working with machine learning systems, LLM assistants, local AI infrastructure, evaluation, backend APIs, and automation workflows.",
+      "I am an AI Product and Systems Engineer based in Beirut, Lebanon, working with machine learning systems, LLM assistants, local AI infrastructure, evaluation, backend APIs, and automation workflows.",
   },
   {
     question: "What does your AI automation work involve?",
@@ -170,6 +170,8 @@ const faqItems = [
 ];
 
 const bestFitRoles = [
+  "AI Product & Systems Engineer",
+  "AI Product Manager",
   "AI Software Engineer",
   "Backend Software Engineer",
   "AI Product Engineer",
@@ -189,7 +191,7 @@ export default function Page() {
       "https://www.linkedin.com/in/AliAwdeh",
       "https://github.com/aliawdeh",
     ],
-    jobTitle: "AI and Backend Software Engineer",
+    jobTitle: "AI Product & Systems Engineer",
     knowsAbout: [
       "AI Chatbots",
       "Custom AI Chatbots",
@@ -282,7 +284,7 @@ export default function Page() {
           <div>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-brand-dim">
               <span className="status-dot" />
-              AI &amp; Backend Software Engineer · Beirut, Lebanon
+              AI Product &amp; Systems Engineer · Beirut, Lebanon
             </p>
             <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
               Ali Awdeh builds AI that{" "}

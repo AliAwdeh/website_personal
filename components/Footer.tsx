@@ -18,7 +18,7 @@ export function Footer() {
             Ali Awdeh<span className="text-brand-accent">.</span>
           </p>
           <p className="p-dim mt-3 max-w-sm text-sm leading-relaxed">
-            AI and backend software engineer in Beirut, Lebanon. AI chatbots, LLM evaluation, workflow automation, and backend systems for real operations.
+            AI product and systems engineer in Beirut, Lebanon. AI chatbots, LLM evaluation, workflow automation, and backend systems for real operations.
           </p>
           <p className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-brand-dim">
             <span className="status-dot" /> Open to AI and backend roles

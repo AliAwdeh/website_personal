@@ -127,7 +127,7 @@ export default function ContactPage() {
           </ul>
 
           <div className="card p-6 sm:p-8">
-            <h2 className="text-xl font-semibold">Ali Awdeh, AI &amp; Backend Software Engineer</h2>
+            <h2 className="text-xl font-semibold">Ali Awdeh, AI Product &amp; Systems Engineer</h2>
             <p className="p-dim mt-3 leading-relaxed">
               Best fit: serious long-term opportunities where AI, automation, backend engineering, and product thinking can improve real business operations.
             </p>
